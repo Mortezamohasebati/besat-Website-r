@@ -1,0 +1,65 @@
+name: besat_backend
+
+# Compatibility backend-only composition. The supported single-site
+# deployment is the repository-root docker-compose.prod.yml, which adds the
+# one-shot migration/static services and frontend/gateway topology. Do not use
+# this file for a multi-replica production rollout.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - path: docker.env
+        required: true
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: besat-backend:latest
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: docker.env
+        required: true
+    environment:
+      # Hardcoded here, not left to docker.env alone: Compose's own
+      # `environment:` always takes precedence over `env_file:` for the
+      # same key, so this cannot be silently overridden by a stray/wrong
+      # value (or a missing line) in docker.env. config/wsgi.py's own
+      # DJANGO_SETTINGS_MODULE fallback is "config.settings.local" if
+      # this were ever unset -- which would silently skip every check in
+      # _production_guard.py entirely, since that guard only runs when
+      # production settings are actually imported. Mirrors the same
+      # hardcoded value in ../docker-compose.prod.yml.
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      DJANGO_READ_DOT_ENV_FILE: "False"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - static_data:/app/staticfiles
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+    stop_grace_period: 30s
+
+volumes:
+  postgres_data:
+  static_data:
+  media_data:

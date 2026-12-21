@@ -1,0 +1,2094 @@
+/* ==========================================================================
+   editor.css  -  Editor studio, CMS block tools and content-preview palettes. Tokens: --color-editor-*.
+   Split from globals.css (phase 2). Rule text is unchanged; only the file differs.
+   Cascade order was verified: see PHASE2_REPORT.md.
+   ========================================================================== */
+
+/* Typography scope: the public site uses the larger Persian scale from tokens.css;
+   this area keeps the previous denser Tailwind sizes. */
+.besat-editor-studio {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+}
+
+/* ---- from globals.css L1513-3591: editorial studio, table themes, callouts, code blocks, block inspector ---- */
+/* BESAT_EDITORIAL_STUDIO_START */
+.besat-editor-studio {
+  --editor-navy: var(--color-editor-action);
+  --editor-ink: var(--color-editor-ink);
+  --editor-amber: var(--color-editor-accent);
+  --editor-border: var(--color-editor-line);
+  --editor-muted: var(--color-editor-ink-muted);
+  min-width: 0;
+  color: var(--editor-ink);
+}
+
+.besat-editor-studio-header {
+  display: flex;
+  min-height: 4.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--editor-border);
+  border-radius: 0.7rem;
+  background: var(--color-editor-surface);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 10px rgba(15, 40, 63, 0.035);
+}
+
+.besat-editor-studio-title,
+.besat-editor-header-actions,
+.besat-editor-actionbar > div,
+.besat-editor-document-label {
+  display: flex;
+  align-items: center;
+}
+
+.besat-editor-studio-title {
+  gap: 0.8rem;
+}
+
+.besat-editor-studio-title > button,
+.besat-editor-preview > header > button {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--editor-border);
+  border-radius: 0.55rem;
+  background: var(--color-editor-surface);
+  color: var(--editor-navy);
+}
+
+.besat-editor-studio-title > button svg,
+.besat-editor-preview > header > button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.besat-editor-studio-title p {
+  color: var(--editor-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.besat-editor-studio-title h2 {
+  margin-top: 0.2rem;
+  color: var(--editor-navy);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 950;
+  outline: none;
+  border-radius: 0.3rem;
+}
+
+.besat-editor-studio-title h2:focus {
+  outline: 3px solid var(--editor-amber);
+  outline-offset: 3px;
+}
+
+.besat-editor-header-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.besat-editor-save-state {
+  display: inline-flex;
+  min-height: 2.55rem;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.besat-editor-save-state i {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 0 3px rgba(32, 164, 100, 0.1);
+}
+
+.besat-editor-save-state.is-error {
+  color: var(--color-danger);
+}
+
+.besat-editor-save-state.is-error i {
+  background: var(--color-danger);
+}
+
+.besat-editor-error {
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-danger-line);
+  border-radius: 0.6rem;
+  background: var(--color-danger-soft);
+  padding: 0.8rem 1rem;
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.besat-editor-layout {
+  display: grid;
+  min-width: 0;
+  align-items: start;
+  gap: 1rem;
+}
+
+.besat-editor-layout.is-simple {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.besat-editor-left-column,
+.besat-editor-right-column,
+.besat-editor-settings {
+  display: grid;
+  min-width: 0;
+  gap: 0.8rem;
+}
+
+.besat-editor-document,
+.besat-editor-side-card,
+.besat-editor-setting-group {
+  border: 1px solid var(--editor-border);
+  border-radius: 0.7rem;
+  background: var(--color-editor-surface);
+}
+
+.besat-editor-document {
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(15, 40, 63, 0.035);
+}
+
+.besat-editor-document-meta {
+  display: grid;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem 1rem;
+}
+
+.besat-editor-document-meta label > span,
+.besat-editor-setting-body label > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  color: var(--color-editor-ink);
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.besat-editor-document-meta label > span b {
+  color: var(--color-danger);
+}
+
+.besat-editor-document-meta input,
+.besat-editor-document-meta textarea {
+  width: 100%;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.55rem;
+  background: var(--color-editor-surface);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.besat-editor-document-meta input {
+  min-height: 3.25rem;
+  padding: 0.6rem 0.9rem;
+  color: var(--editor-navy);
+  font-size: clamp(1rem, 1.7vw, 1.22rem);
+  font-weight: 950;
+}
+
+.besat-editor-document-meta textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+  padding: 0.7rem 0.9rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 2;
+}
+
+.besat-editor-document-meta input:focus,
+.besat-editor-document-meta textarea:focus {
+  border-color: var(--color-editor-focus);
+  box-shadow: 0 0 0 3px rgba(217, 138, 18, 0.1);
+}
+
+.besat-editor-document-meta label > small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--editor-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.besat-editor-document-label {
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--color-editor-line-subtle);
+  padding: 0.75rem 1.5rem;
+  color: var(--color-editor-ink);
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.besat-editor-document-label > div {
+  color: var(--editor-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.besat-editor-inline-cover {
+  display: block;
+  width: calc(100% - 3rem);
+  max-height: 22rem;
+  margin: 0 1.5rem 1rem;
+  border: 1px solid var(--editor-border);
+  border-radius: 0.7rem;
+  object-fit: cover;
+}
+
+.besat-editor-frame {
+  position: relative;
+  min-width: 0;
+  border-top: 1px solid var(--editor-border);
+  background: var(--color-editor-surface);
+}
+
+.besat-editor-toolbar {
+  position: sticky;
+  z-index: 12;
+  top: 0;
+  border-bottom: 1px solid var(--editor-border);
+  background: rgba(248, 250, 252, 0.97);
+  backdrop-filter: blur(10px);
+}
+
+.besat-editor-toolbar-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 3.45rem;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.45rem 0.65rem;
+  row-gap: 0.3rem;
+}
+
+.besat-editor-tool {
+  display: inline-flex;
+  width: 2.45rem;
+  min-width: 2.45rem;
+  height: 2.45rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--color-editor-ink-muted);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.besat-editor-tool:hover {
+  border-color: var(--color-editor-line);
+  background: var(--color-editor-surface);
+  color: var(--editor-navy);
+}
+
+.besat-editor-tool.is-active {
+  border-color: var(--editor-navy);
+  background: var(--editor-navy);
+  color: var(--color-editor-on-action);
+}
+
+.besat-editor-tool:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.besat-editor-toolbar-divider {
+  width: 1px;
+  height: 1.65rem;
+  flex: 0 0 auto;
+  margin: 0 0.2rem;
+  background: #dfe4e8;
+}
+
+.besat-editor-link-popover {
+  position: absolute;
+  z-index: 15;
+  top: calc(100% + 0.35rem);
+  right: 0.65rem;
+  display: grid;
+  width: min(26rem, calc(100vw - 3rem));
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--editor-border);
+  border-radius: 0.6rem;
+  background: var(--color-editor-surface);
+  padding: 0.45rem;
+  box-shadow: 0 12px 35px rgba(15, 40, 63, 0.15);
+}
+
+.besat-editor-link-popover-checkbox {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.1rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.besat-editor-link-popover-remove {
+  color: var(--color-danger) !important;
+}
+
+.besat-editor-toolbar-dropdown {
+  position: relative;
+}
+
+.besat-editor-toolbar-menu {
+  position: absolute;
+  z-index: 16;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 11rem;
+  border: 1px solid var(--editor-border);
+  border-radius: 0.6rem;
+  background: var(--color-editor-surface);
+  padding: 0.35rem;
+  box-shadow: 0 12px 35px rgba(15, 40, 63, 0.15);
+}
+
+.besat-editor-toolbar-menu--wide {
+  min-width: 15rem;
+}
+
+.besat-editor-toolbar-menu button[role="menuitem"] {
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.besat-editor-toolbar-menu button[role="menuitem"]:hover {
+  background: var(--color-editor-surface-tint);
+  color: var(--editor-navy);
+}
+
+.besat-editor-toolbar-menu-danger {
+  color: var(--color-danger) !important;
+}
+
+.besat-editor-toolbar-menu-label {
+  margin-top: 0.25rem;
+  padding: 0 0.3rem;
+  color: var(--editor-muted);
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.besat-editor-toolbar-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.2rem 0.3rem 0.4rem;
+}
+
+.besat-editor-toolbar-swatches button {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid rgba(15, 40, 63, 0.15);
+  border-radius: 999px;
+}
+
+.besat-editor-toolbar-swatch-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-editor-surface-tint);
+  color: var(--editor-muted);
+}
+
+.besat-editor-toolbar-menu-row {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.15rem 0.3rem;
+}
+
+.besat-editor-toolbar-menu-row button {
+  flex: 1;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.4rem;
+  padding: 0.35rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.besat-editor-toolbar-menu-row button.is-active {
+  border-color: var(--editor-navy);
+  background: var(--editor-navy);
+  color: var(--color-editor-on-action);
+}
+
+.besat-editor-link-popover input {
+  min-width: 0;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.45rem;
+  padding: 0 0.65rem;
+  color: var(--editor-ink);
+  font-size: 0.75rem;
+  outline: none;
+}
+
+.besat-editor-link-popover button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.45rem;
+  background: var(--color-editor-surface-muted);
+  color: var(--editor-navy);
+}
+
+.besat-editor-link-popover button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.besat-editor-canvas {
+  position: relative;
+  min-height: 24rem;
+  max-width: none;
+  padding: 1.5rem clamp(1rem, 4vw, 2.75rem) 3rem;
+  color: var(--color-editor-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 2.2;
+  outline: none;
+}
+
+.besat-editor-canvas.is-advanced {
+  min-height: 41rem;
+}
+
+.besat-gallery-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.besat-gallery-item-media {
+  position: relative;
+}
+
+.besat-gallery-item-toolbar {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.besat-gallery-item-button {
+  display: flex;
+  width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.5rem;
+  background: rgba(8, 15, 24, 0.6);
+  color: var(--color-editor-on-action);
+  cursor: pointer;
+}
+
+.besat-gallery-item-button svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.besat-gallery-item-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.besat-gallery-item-button.is-danger:hover:not(:disabled) {
+  background: var(--color-danger);
+}
+
+.besat-gallery-item-fields {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem;
+}
+
+.besat-gallery-item-input {
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  color: var(--color-editor-ink);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.besat-gallery-add-tile {
+  display: flex;
+  min-height: 8rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px dashed #b7c2cc;
+  border-radius: 1.3rem;
+  background: var(--color-editor-canvas);
+  color: var(--color-editor-ink-muted);
+  cursor: pointer;
+}
+
+.besat-gallery-add-tile--compact {
+  min-height: 0;
+  width: clamp(9rem, 31%, 18rem);
+  flex: 0 0 clamp(9rem, 31%, 18rem);
+}
+
+.besat-gallery-add-tile svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.besat-gallery-add-tile span {
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.besat-gallery-add-tile:hover {
+  border-color: var(--color-editor-action);
+  color: var(--color-editor-ink-strong);
+}
+
+[data-besat-editor-block="image"] {
+  max-width: 100%;
+}
+
+[data-besat-editor-block="image"] img {
+  max-width: 100%;
+}
+
+.besat-image-resize-handle {
+  position: absolute;
+  z-index: 2;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--color-editor-line-accent);
+  border-radius: 0.35rem;
+  background: var(--color-editor-surface);
+  box-shadow: 0 1px 4px rgba(15, 40, 63, 0.2);
+  opacity: 0;
+  cursor: nwse-resize;
+  transition: opacity 120ms ease;
+}
+
+[data-besat-editor-block="image"]:hover .besat-image-resize-handle,
+[data-besat-editor-block="image"].is-selected .besat-image-resize-handle,
+.besat-image-resize-handle:focus-visible {
+  opacity: 1;
+}
+
+.besat-image-resize-handle:focus-visible {
+  outline: 2px solid var(--color-editor-focus);
+  outline-offset: 1px;
+}
+
+.besat-image-resize-handle--top-right { top: -0.45rem; right: -0.45rem; cursor: nesw-resize; }
+.besat-image-resize-handle--top-left { top: -0.45rem; left: -0.45rem; cursor: nwse-resize; }
+.besat-image-resize-handle--bottom-right { bottom: -0.45rem; right: -0.45rem; cursor: nwse-resize; }
+.besat-image-resize-handle--bottom-left { bottom: -0.45rem; left: -0.45rem; cursor: nesw-resize; }
+
+.besat-image-align-bar {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border-radius: 0.6rem;
+  background: rgba(15, 40, 63, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 120ms ease;
+}
+
+[data-besat-editor-block="image"]:hover .besat-image-align-bar,
+[data-besat-editor-block="image"].is-selected .besat-image-align-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.besat-image-align-button {
+  display: flex;
+  size: 1.6rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem;
+  color: var(--color-editor-on-action);
+}
+
+.besat-image-align-button svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.besat-image-align-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.besat-image-align-button.is-active {
+  background: var(--color-editor-accent);
+}
+
+.besat-editor-review-feedback {
+  border: 1px solid var(--color-danger-line);
+  border-radius: 0.9rem;
+  background: var(--color-danger-soft);
+  padding: 0.9rem 1.1rem;
+}
+
+.besat-editor-review-feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 950;
+}
+
+.besat-editor-review-feedback-body {
+  margin-top: 0.45rem;
+  color: #3f1d24;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.besat-editor-review-feedback-meta {
+  margin-top: 0.5rem;
+  color: #b45166;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.besat-editor-canvas > * {
+  position: relative;
+  border-radius: 0.25rem;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.besat-editor-canvas > *:hover {
+  background: rgba(8, 47, 87, 0.025);
+  box-shadow: 0 0 0 0.35rem rgba(8, 47, 87, 0.025);
+}
+
+.besat-editor-canvas h1 {
+  margin: 1.25rem 0 0.75rem;
+  color: var(--color-editor-ink-strong);
+  font-size: 1.75rem;
+  font-weight: 950;
+  line-height: 1.65;
+}
+
+.besat-editor-canvas h2 {
+  margin: 1.15rem 0 0.65rem;
+  color: var(--color-editor-ink);
+  font-size: 1.4rem;
+  font-weight: 950;
+  line-height: 1.7;
+}
+
+.besat-editor-canvas h3 {
+  margin: 1rem 0 0.55rem;
+  color: var(--color-editor-ink-link);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.besat-editor-canvas p {
+  margin: 0.65rem 0;
+}
+
+.besat-editor-canvas blockquote {
+  margin: 1.2rem 0;
+  border-right: 4px solid var(--editor-amber);
+  border-radius: 0.55rem;
+  background: var(--color-editor-accent-soft);
+  padding: 0.8rem 1rem;
+  color: var(--color-editor-accent-strong);
+}
+
+.besat-editor-canvas ul,
+.besat-editor-canvas ol {
+  margin: 0.75rem 0;
+  padding-right: 1.4rem;
+}
+
+.besat-editor-canvas ul {
+  list-style: disc;
+}
+
+.besat-editor-canvas ol {
+  list-style: decimal;
+}
+
+.besat-editor-canvas pre {
+  overflow-x: auto;
+  direction: ltr;
+  border-radius: 0.55rem;
+  background: var(--color-editor-inverse);
+  padding: 1rem;
+  color: #e8f2fa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: left;
+}
+
+.besat-editor-canvas table {
+  width: 100%;
+  margin: 1rem 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.besat-editor-canvas th,
+.besat-editor-canvas td {
+  min-width: 6rem;
+  border: 1px solid var(--color-editor-line);
+  padding: 0.55rem;
+  vertical-align: top;
+}
+
+.besat-editor-canvas th {
+  background: var(--color-editor-surface-tint);
+  color: var(--editor-navy);
+  font-weight: 900;
+}
+
+.besat-editor-canvas .selectedCell {
+  background: var(--color-editor-accent-soft);
+}
+
+.besat-editor-canvas .column-resize-handle {
+  width: 3px;
+  background: var(--editor-amber);
+}
+
+.besat-editor-canvas img {
+  margin: 1rem auto;
+  border-radius: 0.65rem;
+}
+
+/* BESAT_TABLE_THEMES_START -- shared between the editor preview
+   (.besat-editor-canvas) and the published page (.besat-rich-content), so
+   an author's chosen theme looks the same in both places. */
+.besat-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.besat-editor-canvas table.besat-table,
+.besat-rich-content table.besat-table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.besat-editor-canvas table.besat-table:not(.besat-table--full-width),
+.besat-rich-content table.besat-table:not(.besat-table--full-width) {
+  width: auto;
+  max-width: 100%;
+}
+
+.besat-rich-content table.besat-table caption {
+  caption-side: top;
+  margin-bottom: 0.6rem;
+  color: #52708b;
+  font-size: 0.92em;
+  font-weight: 800;
+  text-align: right;
+}
+
+.besat-editor-canvas table.besat-table[data-caption]:not([data-caption=""])::before {
+  content: attr(data-caption);
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #52708b;
+  font-size: 0.75em;
+  font-weight: 800;
+}
+
+.besat-editor-canvas table.besat-table th,
+.besat-editor-canvas table.besat-table td,
+.besat-rich-content table.besat-table th,
+.besat-rich-content table.besat-table td {
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  vertical-align: top;
+}
+
+.besat-valign-middle { vertical-align: middle !important; }
+.besat-valign-bottom { vertical-align: bottom !important; }
+
+.besat-table--density-compact th, .besat-table--density-compact td { padding: 0.35rem 0.5rem; font-size: 0.94em; }
+.besat-table--density-comfortable th, .besat-table--density-comfortable td { padding: 1rem 1.15rem; }
+
+.besat-table--striped tbody tr:nth-child(even) td { background: #f6f8fa; }
+
+.besat-table--theme-minimal { border: none; }
+.besat-table--theme-minimal th, .besat-table--theme-minimal td { border: none; border-bottom: 1px solid #e2e6ea; }
+.besat-table--theme-minimal th { border-bottom: 2px solid #c9d2d8; font-weight: 900; }
+
+.besat-table--theme-bordered th, .besat-table--theme-bordered td { border: 1px solid #c9d2d8; }
+.besat-table--theme-bordered th { background: #f2f6f9; }
+
+.besat-table--theme-striped th { background: #eef2f5; border-bottom: 2px solid #c9d2d8; }
+.besat-table--theme-striped td { border-bottom: 1px solid #e5e9ec; }
+
+.besat-table--theme-accent-header th { background: var(--editor-navy); color: #fff; font-weight: 900; border: 1px solid #0a3557; }
+.besat-table--theme-accent-header td { border: 1px solid #e5e9ec; }
+
+.besat-table--theme-soft th, .besat-table--theme-soft td { border: 1px solid #edf1f4; }
+.besat-table--theme-soft th { background: #f6f8fa; color: #36536e; }
+
+.besat-table--theme-compact th, .besat-table--theme-compact td { padding: 0.4rem 0.55rem; font-size: 0.86em; border: 1px solid #e5e9ec; }
+
+.besat-table--theme-formal { border: 2px solid var(--editor-navy); }
+.besat-table--theme-formal th { background: var(--editor-navy); color: #fff; font-weight: 950; border: 1px solid #0a3557; }
+.besat-table--theme-formal td { border: 1px solid #c9d2d8; }
+.besat-table--theme-formal tbody tr:nth-child(even) td { background: #f5f7f9; }
+
+.besat-rich-content table.besat-table tbody tr:hover td,
+.besat-editor-canvas table.besat-table tbody tr:hover td {
+  background-color: rgba(10, 40, 72, 0.04);
+}
+/* BESAT_TABLE_THEMES_END */
+
+/* BESAT_CALLOUT_QUOTE_PREVIEW_START -- the editor canvas shows callout and
+   quote blocks via their static renderHTML output (no NodeView), so their
+   preview is styled directly from the data-tone/data-style attributes. */
+.besat-editor-canvas section[data-besat-block="callout"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 1rem 0;
+  border: 1px solid;
+  border-radius: 0.9rem;
+  padding: 0.9rem 1.05rem;
+}
+
+.besat-editor-canvas section[data-besat-block="callout"] h3 {
+  margin-bottom: 0.2rem;
+  font-size: 0.92em;
+  font-weight: 900;
+}
+
+.besat-editor-canvas section[data-besat-block="callout"] .besat-callout-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.besat-editor-canvas section[data-besat-block="callout"][data-tone="note"] { border-color: #cbd5e1; background: #f8fafc; color: #334155; }
+.besat-editor-canvas section[data-besat-block="callout"][data-tone="info"] { border-color: #bfdbfe; background: #eff6ff; color: #173652; }
+.besat-editor-canvas section[data-besat-block="callout"][data-tone="success"] { border-color: #bbf7d0; background: #f0fdf4; color: #064e3b; }
+.besat-editor-canvas section[data-besat-block="callout"][data-tone="warning"] { border-color: #fde68a; background: #fffbeb; color: #78350f; }
+.besat-editor-canvas section[data-besat-block="callout"][data-tone="important"] { border-color: #fecaca; background: #fef2f2; color: #7f1d1d; }
+
+.besat-editor-canvas blockquote[data-besat-block="quote"] { margin: 1rem 0; padding: 0.9rem 1.1rem; }
+.besat-editor-canvas blockquote[data-besat-block="quote"][data-style="classic"] { border-right: 4px solid var(--editor-amber); background: #fff8ec; }
+.besat-editor-canvas blockquote[data-besat-block="quote"][data-style="accent"] { border: 1px solid var(--editor-navy); border-radius: 0.9rem; background: #eef4f9; }
+.besat-editor-canvas blockquote[data-besat-block="quote"][data-style="minimal"] { border: none; background: transparent; padding-right: 0; }
+/* BESAT_CALLOUT_QUOTE_PREVIEW_END */
+
+/* BESAT_CODE_BLOCK_LINES_START */
+.besat-editor-canvas pre[data-wrap="true"],
+.besat-rich-content pre[data-wrap="true"] {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.besat-rich-content pre {
+  position: relative;
+  overflow-x: auto;
+  direction: ltr;
+  border-radius: 0.55rem;
+  background: #0a2239;
+  padding: 1rem;
+  color: #e8f2fa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  text-align: left;
+}
+
+.besat-code-line {
+  display: block;
+}
+
+pre[data-line-numbers="true"] .besat-code-line {
+  padding-inline-start: 2.4rem;
+  counter-increment: besat-code-line;
+}
+
+pre[data-line-numbers="true"] {
+  counter-reset: besat-code-line;
+}
+
+pre[data-line-numbers="true"] .besat-code-line::before {
+  content: counter(besat-code-line);
+  position: absolute;
+  left: 1rem;
+  width: 1.6rem;
+  color: rgba(232, 242, 250, 0.4);
+  font-size: 0.85em;
+  text-align: right;
+}
+
+.besat-code-copy-button {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  border: 1px solid rgba(232, 242, 250, 0.25);
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.25rem 0.55rem;
+  color: #e8f2fa;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.besat-code-copy-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+/* BESAT_CODE_BLOCK_LINES_END */
+
+/* Generic "this complex block is selected" outline for atom blocks that
+   don't manage their own selected-state styling via a custom NodeView
+   (table cursor position, besatQuoteBlock/besatCalloutBlock/besatEmbedBlock,
+   codeBlock). Image and gallery already draw their own selection affordance. */
+.besat-editor-canvas .ProseMirror-selectednode {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+  border-radius: 0.6rem;
+}
+
+/* Floating "تنظیمات جدول" badge over the selected table -- position:fixed
+   because it tracks the table's real viewport rect (see RichEditor's
+   updateTableTriggerRect); top/left offsets are set inline per-instance.
+   Deliberately small ("a badge, not a giant button") and outward of the
+   table's own content so it never overlaps cell text or the column-resize
+   handles running along the table's bottom/right edges. */
+.besat-table-settings-trigger {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-35%, -35%);
+  border: 1px solid var(--editor-border);
+  border-radius: 999px;
+  background: var(--color-editor-surface);
+  color: var(--color-editor-ink-muted);
+  box-shadow: 0 4px 14px rgba(15, 40, 63, 0.18);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.besat-table-settings-trigger:hover {
+  border-color: var(--editor-navy);
+  color: var(--editor-navy);
+}
+
+.besat-table-settings-trigger:focus-visible {
+  outline: 2px solid var(--editor-navy);
+  outline-offset: 2px;
+}
+
+.besat-table-settings-trigger svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.besat-editor-drag-handle {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.45rem;
+  background: var(--color-editor-surface);
+  color: #81909e;
+  cursor: grab;
+  box-shadow: 0 3px 12px rgba(15, 40, 63, 0.08);
+}
+
+.besat-editor-drag-handle:active {
+  cursor: grabbing;
+}
+
+.besat-editor-drag-handle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.besat-editor-side-card {
+  padding: 0.9rem;
+}
+
+.besat-editor-side-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-editor-line-subtle);
+}
+
+.besat-editor-side-heading h3 {
+  color: var(--editor-navy);
+  font-size: 0.76rem;
+  font-weight: 950;
+}
+
+.besat-editor-side-heading p {
+  margin-top: 0.2rem;
+  color: var(--editor-muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.besat-editor-side-heading > svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-editor-ink-muted);
+}
+
+.besat-editor-outline {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 26rem;
+  margin-top: 0.65rem;
+  overflow-y: auto;
+}
+
+.besat-editor-outline-row {
+  overflow: hidden;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.55rem;
+  background: var(--color-editor-surface);
+}
+
+.besat-editor-outline-main {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 0.8rem 1.8rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem;
+  text-align: right;
+}
+
+.besat-editor-outline-main:hover {
+  background: var(--color-editor-canvas);
+}
+
+.besat-editor-outline-main > span:last-child {
+  min-width: 0;
+}
+
+.besat-editor-outline-main b,
+.besat-editor-outline-main small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.besat-editor-outline-main b {
+  color: var(--color-editor-ink);
+  font-size: 0.63rem;
+  font-weight: 900;
+}
+
+.besat-editor-outline-main small {
+  margin-top: 0.12rem;
+  color: var(--editor-muted);
+  font-size: 0.53rem;
+  font-weight: 700;
+}
+
+.besat-editor-outline-grip {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--editor-muted);
+}
+
+.besat-editor-outline-icon {
+  display: flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem;
+  background: var(--color-editor-surface-tint);
+  color: #315a7e;
+}
+
+.besat-editor-outline-icon svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.besat-editor-outline-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--color-editor-line-subtle);
+}
+
+.besat-editor-outline-actions button {
+  display: flex;
+  min-height: 1.85rem;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--color-editor-line-subtle);
+  color: var(--editor-muted);
+}
+
+.besat-editor-outline-actions button:last-child {
+  border-left: 0;
+}
+
+.besat-editor-outline-actions button:hover {
+  background: var(--color-editor-surface-tint);
+  color: var(--editor-navy);
+}
+
+.besat-editor-outline-actions button.is-danger:hover {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.besat-editor-outline-actions button:disabled {
+  opacity: 0.28;
+}
+
+.besat-editor-outline-actions svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.besat-editor-outline-empty {
+  border: 1px dashed var(--color-editor-line);
+  border-radius: 0.55rem;
+  padding: 1rem 0.6rem;
+  color: var(--editor-muted);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.besat-editor-insert-heading {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-editor-line-subtle);
+  color: var(--editor-navy);
+  font-size: 0.7rem;
+  font-weight: 950;
+}
+
+.besat-editor-insert-hint {
+  margin-top: 0.35rem;
+  color: var(--editor-muted);
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.besat-editor-insert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+/* Media/dialog-driven blocks (gallery, single media, quote, callout,
+   embed) carry a title + description, so they need the full row width
+   rather than squeezing into the structural buttons' half-width column. */
+.besat-editor-insert-grid .besat-editor-media-block-button {
+  grid-column: 1 / -1;
+}
+
+.besat-editor-insert-grid button {
+  display: flex;
+  min-height: 2.4rem;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.45rem;
+  padding: 0.4rem 0.5rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.59rem;
+  font-weight: 900;
+  text-align: right;
+}
+
+.besat-editor-insert-grid button:hover {
+  border-color: var(--color-editor-line-accent);
+  background: var(--color-editor-accent-soft);
+  color: var(--color-editor-accent-strong);
+}
+
+.besat-editor-insert-grid svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.besat-editor-media-block-button {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.5rem;
+  background: var(--color-editor-surface);
+  padding: 0.5rem 0.6rem;
+  text-align: right;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.besat-editor-media-block-button:hover {
+  border-color: var(--color-editor-line-accent);
+  background: var(--color-editor-accent-soft);
+}
+
+/* BESAT_BLOCK_INSPECTOR_START */
+.besat-inspector {
+  margin-top: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-editor-line-subtle);
+}
+
+.besat-inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.besat-inspector-header h3 {
+  color: var(--editor-navy);
+  font-size: 0.72rem;
+  font-weight: 950;
+}
+
+.besat-inspector-actions {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.besat-inspector-actions button {
+  display: flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.4rem;
+  color: var(--editor-muted);
+}
+
+.besat-inspector-actions button svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.besat-inspector-actions button:hover {
+  border-color: var(--editor-navy);
+  color: var(--editor-navy);
+}
+
+.besat-inspector-actions button.is-danger:hover {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.besat-inspector-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.besat-inspector-body {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+}
+
+.besat-inspector-section {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.besat-inspector-section h4 {
+  color: var(--color-editor-ink-muted);
+  font-size: 0.6rem;
+  font-weight: 900;
+}
+
+.besat-inspector-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.besat-inspector-field > span {
+  color: var(--color-editor-ink-muted);
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.besat-inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3rem;
+}
+
+.besat-inspector-grid button,
+.besat-inspector-danger-button {
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.45rem;
+  padding: 0.4rem 0.5rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.58rem;
+  font-weight: 850;
+  text-align: center;
+}
+
+.besat-inspector-grid button:hover {
+  border-color: var(--editor-navy);
+  background: var(--color-editor-surface-tint);
+  color: var(--editor-navy);
+}
+
+.besat-inspector-danger-button {
+  width: 100%;
+  color: var(--color-danger);
+}
+
+.besat-inspector-danger-button:hover {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.besat-inspector-segmented {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.45rem;
+}
+
+.besat-inspector-segmented button {
+  flex: 1;
+  padding: 0.4rem 0.3rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.58rem;
+  font-weight: 850;
+}
+
+.besat-inspector-segmented button + button {
+  border-right: 1px solid var(--color-editor-line);
+}
+
+.besat-inspector-segmented button:hover {
+  background: var(--color-editor-surface-tint);
+}
+
+.besat-inspector-segmented button.is-active {
+  background: var(--editor-navy);
+  color: var(--color-editor-on-action);
+}
+
+.besat-inspector-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3rem;
+}
+
+.besat-inspector-swatch {
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.58rem;
+  font-weight: 850;
+  text-align: center;
+}
+
+.besat-inspector-swatch.is-active {
+  border-color: var(--editor-navy);
+  box-shadow: inset 0 0 0 1px var(--editor-navy);
+  color: var(--editor-navy);
+}
+
+.besat-inspector-hint {
+  color: var(--editor-muted);
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+/* BESAT_BLOCK_INSPECTOR_END */
+
+.besat-editor-setting-group {
+  overflow: hidden;
+}
+
+.besat-editor-setting-group > summary {
+  display: flex;
+  min-height: 3rem;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.85rem;
+  color: var(--editor-navy);
+  font-size: 0.7rem;
+  font-weight: 950;
+}
+
+.besat-editor-setting-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.besat-editor-setting-group > summary > svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: auto;
+  transition: transform 150ms ease;
+}
+
+.besat-editor-setting-group[open] > summary > svg {
+  transform: rotate(180deg);
+}
+
+.besat-editor-setting-body {
+  display: grid;
+  gap: 0.8rem;
+  border-top: 1px solid var(--color-editor-line-subtle);
+  padding: 0.85rem;
+}
+
+.besat-editor-setting-body label > span small {
+  color: var(--editor-muted);
+  font-size: 0.55rem;
+}
+
+.besat-editor-cover-preview {
+  width: 100%;
+  height: 9rem;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.55rem;
+  object-fit: cover;
+}
+
+.besat-editor-cover-empty {
+  border: 1px dashed var(--color-editor-line);
+  border-radius: 0.55rem;
+  padding: 1.15rem 0.65rem;
+  color: var(--editor-muted);
+  font-size: 0.63rem;
+  font-weight: 800;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.besat-editor-score {
+  display: inline-flex;
+  min-height: 1.4rem;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--color-editor-accent-soft);
+  padding: 0.1rem 0.45rem;
+  color: var(--color-editor-accent-strong);
+  font-size: 0.55rem;
+}
+
+.besat-editor-score.is-good {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.besat-editor-switch {
+  display: grid !important;
+  min-height: 2.5rem;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.besat-editor-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.besat-editor-switch > span {
+  position: relative;
+  display: block !important;
+  width: 2.2rem;
+  height: 1.25rem;
+  margin: 0 !important;
+  border-radius: 999px;
+  background: #d9e0e5;
+  transition: background-color 150ms ease;
+}
+
+.besat-editor-switch > span::after {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--color-editor-surface);
+  box-shadow: 0 1px 4px rgba(15, 40, 63, 0.2);
+  content: "";
+  transition: transform 150ms ease;
+}
+
+.besat-editor-switch input:checked + span {
+  background: var(--color-success);
+}
+
+.besat-editor-switch input:checked + span::after {
+  transform: translateX(-0.95rem);
+}
+
+.besat-editor-switch b {
+  color: var(--color-editor-ink-muted);
+  font-size: 0.63rem;
+  font-weight: 850;
+}
+
+.besat-seo-summary-counts {
+  display: inline-flex;
+  margin-inline-start: 0.3rem;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.besat-seo-summary-counts b {
+  display: inline-flex;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 0.55rem;
+  font-weight: 900;
+}
+
+.besat-seo-snippet {
+  border: 1px solid #dfe4e8;
+  border-radius: 0.6rem;
+  background: #fbfcfd;
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+
+.besat-seo-snippet-url {
+  overflow: hidden;
+  color: #1a5a35;
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.besat-seo-snippet-title {
+  overflow: hidden;
+  margin-top: 0.15rem;
+  color: #1a0dab;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.besat-seo-snippet-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.15rem;
+  color: #4d5156;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.besat-seo-checklist {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.besat-seo-check {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--color-editor-canvas);
+}
+
+.besat-seo-check > svg {
+  margin-top: 0.15rem;
+}
+
+.besat-seo-check p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--color-editor-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.besat-seo-check small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.62rem;
+  line-height: 1.7;
+}
+
+.besat-seo-check-status {
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.52rem;
+  font-weight: 900;
+}
+
+.besat-seo-check.is-good > svg,
+.besat-seo-summary-counts b.is-good,
+.besat-seo-check.is-good .besat-seo-check-status {
+  color: var(--color-success);
+}
+
+.besat-seo-check.is-good,
+.besat-seo-summary-counts b.is-good,
+.besat-seo-check.is-good .besat-seo-check-status {
+  background: var(--color-success-soft);
+}
+
+.besat-seo-check.is-improvement > svg,
+.besat-seo-summary-counts b.is-improvement,
+.besat-seo-check.is-improvement .besat-seo-check-status {
+  color: var(--color-editor-accent-strong);
+}
+
+.besat-seo-check.is-improvement,
+.besat-seo-summary-counts b.is-improvement,
+.besat-seo-check.is-improvement .besat-seo-check-status {
+  background: var(--color-editor-accent-soft);
+}
+
+.besat-seo-check.is-problem > svg,
+.besat-seo-summary-counts b.is-problem,
+.besat-seo-check.is-problem .besat-seo-check-status {
+  color: var(--color-danger);
+}
+
+.besat-seo-check.is-problem,
+.besat-seo-summary-counts b.is-problem,
+.besat-seo-check.is-problem .besat-seo-check-status {
+  background: var(--color-danger-soft);
+}
+
+.besat-editor-revisions {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.besat-editor-revisions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.5rem;
+  padding: 0.55rem;
+  text-align: right;
+}
+
+.besat-editor-revisions li:hover {
+  border-color: var(--color-editor-line-accent);
+  background: var(--color-editor-accent-soft);
+}
+
+.besat-editor-revisions li > div:first-child {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.besat-editor-revisions .panel-icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.besat-editor-revisions b {
+  color: var(--color-editor-ink);
+  font-size: 0.62rem;
+}
+
+.besat-editor-revisions span,
+.besat-editor-revisions small {
+  color: var(--editor-muted);
+  font-size: 0.52rem;
+}
+
+.besat-editor-revisions small {
+  grid-column: 1 / -1;
+}
+
+.besat-editor-workflow {
+  display: grid;
+  gap: 0;
+  margin-top: 0.75rem;
+}
+
+.besat-editor-workflow li {
+  position: relative;
+  display: grid;
+  min-height: 2.25rem;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
+  color: var(--editor-muted);
+  font-size: 0.62rem;
+  font-weight: 850;
+}
+
+.besat-editor-workflow li:not(:last-child)::before {
+  position: absolute;
+  top: 1.3rem;
+  right: 0.7rem;
+  width: 1px;
+  height: calc(100% - 0.2rem);
+  background: #dfe4e8;
+  content: "";
+}
+
+.besat-editor-workflow li > span {
+  z-index: 1;
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 50%;
+  background: var(--color-editor-surface);
+  font-size: 0.55rem;
+}
+
+.besat-editor-workflow li > span svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.besat-editor-workflow li b {
+  padding-top: 0.2rem;
+}
+
+.besat-editor-workflow li.is-current {
+  color: var(--color-editor-accent-strong);
+}
+
+.besat-editor-workflow li.is-current > span {
+  border-color: var(--color-editor-line-accent);
+  background: var(--color-editor-accent-soft);
+  color: var(--color-editor-accent-strong);
+  box-shadow: 0 0 0 3px var(--color-editor-line-accent);
+}
+
+.besat-editor-workflow li.is-done {
+  color: var(--color-success);
+}
+
+.besat-editor-workflow li.is-done > span {
+  border-color: var(--color-success);
+  background: var(--color-success);
+  color: var(--color-editor-on-action);
+}
+
+.besat-editor-actionbar {
+  position: sticky;
+  z-index: 20;
+  bottom: 0;
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  border: 1px solid var(--editor-border);
+  border-radius: 0.7rem 0.7rem 0 0;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 0.7rem 0.9rem;
+  box-shadow: 0 -8px 25px rgba(15, 40, 63, 0.07);
+  backdrop-filter: blur(12px);
+}
+
+.besat-editor-actionbar > div {
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.besat-editor-actionbar small {
+  color: var(--editor-muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.besat-editor-preview-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  background: rgba(5, 23, 40, 0.58);
+  padding: 2rem 1rem;
+  backdrop-filter: blur(5px);
+}
+
+.besat-editor-preview {
+  width: min(54rem, 100%);
+  overflow: hidden;
+  border: 1px solid var(--color-editor-line);
+  border-radius: 0.8rem;
+  background: var(--color-editor-surface);
+  box-shadow: 0 24px 80px rgba(3, 22, 39, 0.24);
+}
+
+.besat-editor-preview > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-editor-line);
+  padding: 1rem 1.25rem;
+}
+
+.besat-editor-preview > header p {
+  color: var(--editor-muted);
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.besat-editor-preview > header h2 {
+  margin-top: 0.25rem;
+  color: var(--editor-navy);
+  font-size: 1.2rem;
+  font-weight: 950;
+}
+
+.besat-editor-preview > article {
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+.besat-editor-preview > article > img {
+  width: 100%;
+  max-height: 28rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0.7rem;
+  object-fit: cover;
+}
+
+.besat-editor-preview-summary {
+  margin-bottom: 1.25rem;
+  border-right: 3px solid var(--editor-amber);
+  padding: 0.5rem 0.8rem;
+  color: var(--color-editor-ink-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 2;
+}
+
+.besat-editor-studio :where(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-editor-focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .besat-editor-layout.is-simple {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+
+  .besat-editor-right-column {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .besat-editor-layout.is-advanced {
+    grid-template-columns: 14.5rem minmax(28rem, 1fr) 17.5rem;
+  }
+
+  .besat-editor-left-column,
+  .besat-editor-right-column {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+@media (min-width: 820px) and (max-width: 1179px) {
+  .besat-editor-layout.is-advanced {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+
+  .besat-editor-layout.is-advanced .besat-editor-left-column {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .besat-editor-layout.is-advanced .besat-editor-document {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .besat-editor-layout.is-advanced .besat-editor-right-column {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 819px) {
+  .besat-editor-studio-header,
+  .besat-editor-actionbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .besat-editor-header-actions {
+    justify-content: space-between;
+  }
+
+  .besat-editor-layout.is-advanced,
+  .besat-editor-layout.is-simple {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .besat-editor-left-column {
+    order: 2;
+  }
+
+  .besat-editor-document {
+    order: 1;
+  }
+
+  .besat-editor-right-column {
+    order: 3;
+  }
+
+  .besat-editor-canvas,
+  .besat-editor-canvas.is-advanced {
+    min-height: 27rem;
+    padding-inline: 1rem;
+  }
+
+  .besat-editor-actionbar > div:last-child {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .besat-editor-actionbar button {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .besat-editor-studio-header {
+    margin-inline: -0.25rem;
+  }
+
+  .besat-editor-studio-title p {
+    display: none;
+  }
+
+  .besat-editor-header-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .besat-editor-document-meta,
+  .besat-editor-document-label {
+    padding-inline: 0.85rem;
+  }
+
+  .besat-editor-document-label {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .besat-editor-inline-cover {
+    width: calc(100% - 1.7rem);
+    margin-inline: 0.85rem;
+  }
+
+  .besat-editor-actionbar > div:last-child {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .besat-editor-studio *,
+  .besat-editor-studio *::before,
+  .besat-editor-studio *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+/* BESAT_EDITORIAL_STUDIO_END */

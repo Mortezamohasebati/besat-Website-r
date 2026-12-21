@@ -1,0 +1,279 @@
+/* ==========================================================================
+   BESAT DESIGN TOKENS -- single source of truth for the visual theme.
+   Phase 1 of the redesign. Imported once from src/app/globals.css.
+
+   LAYERS (never skip a layer when adding a token):
+     1. PRIMITIVES   raw palette ramps: teal / navy / gold / mist / ink.
+                     Components must not use these directly except in
+                     decorative gradients.
+     2. SEMANTIC     global roles (canvas, ink, line, brand, action, accent,
+                     status...). Use these in shared / new code.
+     3. AREA TOKENS  --color-site-*, --color-panel-*, --color-editor-*.
+                     Each area owns its own names so it can diverge without
+                     touching the others. By default they alias layer 2;
+                     to give one area a different look, edit ONLY its line.
+
+   TO RE-THEME THE WHOLE SITE: edit layer 1 / layer 2 values below.
+   TO RE-THEME ONE AREA: edit that area's block in layer 3.
+
+   Declared with `@theme static` so every token is emitted as a CSS variable
+   (needed by portals, inline styles and plain CSS, not only utilities).
+
+   ACCESSIBILITY CONTRACT (measured, WCAG 2.2 AA):
+     - brand (#079A9A) is 3.44:1 on white -> identity colour, large text,
+       icons and focus ring ONLY. White text on it FAILS 4.5:1.
+       Buttons use `action`/`brand-hover` (teal-600, 4.58:1 with white);
+       links and teal text use `ink-link`/`brand-strong` (teal-700, 6.48:1).
+     - accent (#D69A53) is 2.44:1 on white -> never text on white, never white
+       text on it. Text ON accent is navy (`on-accent`, 6.10:1); accent-coloured
+       TEXT on light surfaces is `accent-strong` (gold-700, 5.84:1).
+     - ink-subtle (#69788A) is 4.51:1 on white only; on canvas it is 4.30.
+       Use `ink-muted` for secondary text (>=4.54:1 on every surface).
+     - `focus` (brand teal) is >=3:1 on white, canvas AND navy, so one ring
+       colour works on light and dark surfaces.
+   ========================================================================== */
+
+@theme static {
+  /* ---------- 1. PRIMITIVES ---------- */
+  /* teal */
+  --color-teal-50: #f0f9f9;
+  --color-teal-100: #d8efec;
+  --color-teal-200: #a4dfdd;
+  --color-teal-300: #6cd0ce;
+  --color-teal-400: #23c7c5;
+  --color-teal-500: #079a9a;
+  --color-teal-600: #057e7f;
+  --color-teal-700: #046467;
+  --color-teal-800: #044b4e;
+  --color-teal-900: #04373a;
+  --color-teal-950: #032326;
+  /* navy */
+  --color-navy-50: #f2f5f8;
+  --color-navy-100: #dfe8f1;
+  --color-navy-200: #c0d4e7;
+  --color-navy-300: #8cb3d9;
+  --color-navy-400: #4e8ed0;
+  --color-navy-500: #276cb4;
+  --color-navy-600: #19538f;
+  --color-navy-700: #103c6a;
+  --color-navy-800: #0d2f54;
+  --color-navy-900: #0a2848;
+  --color-navy-950: #06182d;
+  /* gold */
+  --color-gold-50: #fcf7ee;
+  --color-gold-100: #f9edd7;
+  --color-gold-200: #f2dab0;
+  --color-gold-300: #e7c07e;
+  --color-gold-400: #d69a53;
+  --color-gold-500: #c98e36;
+  --color-gold-600: #ab762b;
+  --color-gold-700: #885c20;
+  --color-gold-800: #664419;
+  --color-gold-900: #4d3314;
+  --color-gold-950: #2b1d0d;
+  /* mist: cool light neutrals (surfaces, borders) */
+  --color-mist-50: #f7fafa;
+  --color-mist-100: #eef4f4;
+  --color-mist-200: #e5ecec;
+  --color-mist-300: #cfdada;
+  /* ink: text neutrals. 800 = primary text, 500 = AA-safe secondary, 400 = brand "secondary" (white only) */
+  --color-ink-400: #555555;
+  --color-ink-500: #3d3d3d;
+  --color-ink-600: #2b2b2b;
+  --color-ink-700: #1d1d1d;
+  --color-ink-800: #111111;
+  --color-ink-900: #050505;
+
+  /* ---------- 2. SEMANTIC (global) ---------- */
+  --color-canvas: var(--color-mist-50); /* page background */
+  --color-surface: #ffffff; /* cards, inputs, panels */
+  --color-surface-muted: var(--color-mist-100); /* sunken / alternate section background */
+  --color-surface-tint: var(--color-teal-50); /* hover & chip background, soft brand wash */
+  --color-surface-warm: var(--color-gold-50); /* soft warm highlight */
+  --color-inverse: var(--color-navy-900); /* dark surface: hero, footer, sidebar */
+  --color-inverse-deep: var(--color-navy-950); /* darkest surface / overlay base */
+  --color-ink: var(--color-ink-800); /* primary body text */
+  --color-ink-strong: var(--color-navy-900); /* headings */
+  --color-ink-muted: var(--color-ink-700); /* stronger secondary text for the IRANSansX face */
+  --color-ink-subtle: var(--color-ink-500); /* readable tertiary text on white surfaces */
+  --color-ink-link: var(--color-teal-700); /* links, interactive text & icons (AA on light surfaces) */
+  --color-line: var(--color-mist-200); /* default border / divider */
+  --color-line-subtle: var(--color-mist-100); /* faint divider */
+  --color-line-strong: var(--color-mist-300); /* emphasised border */
+  --color-line-accent: var(--color-gold-400); /* warm accent border */
+  --color-brand: var(--color-teal-500); /* identity colour (not for small text) */
+  --color-brand-hover: var(--color-teal-600); /* brand hover / AA background for white text */
+  --color-brand-strong: var(--color-teal-700); /* brand text on light surfaces */
+  --color-brand-soft: var(--color-teal-100); /* soft teal fill */
+  --color-on-brand: var(--color-navy-950); /* text on `brand` */
+  --color-action: var(--color-navy-800); /* primary button / dark call-to-action fill */
+  --color-action-hover: var(--color-navy-900); /* hover of `action` */
+  --color-on-action: #ffffff; /* text on `action` */
+  --color-accent: var(--color-gold-400); /* warm accent fill */
+  --color-accent-hover: var(--color-gold-300); /* hover state of accent fills (lighter) */
+  --color-accent-light: var(--color-gold-300); /* static light-gold fill */
+  --color-accent-strong: var(--color-gold-700); /* accent-coloured text on light surfaces */
+  --color-accent-soft: var(--color-gold-50); /* soft accent background */
+  --color-accent-soft-strong: var(--color-gold-100); /* stronger soft accent background */
+  --color-accent-on-dark: var(--color-gold-300); /* accent text on dark surfaces */
+  --color-on-accent: var(--color-navy-900); /* text on `accent` */
+  --color-focus: var(--color-teal-500); /* focus ring: >=3:1 on white, canvas and navy */
+  --color-scrim: color-mix(in srgb, var(--color-navy-950) 60%, transparent); /* modal / drawer backdrop */
+  /* status: identical in every area on purpose (users must recognise them) */
+  --color-danger: #c93434;
+  --color-danger-soft: #fff1f2;
+  --color-danger-line: #f5c2c7;
+  --color-success: #14804a;
+  --color-success-soft: #eaf8f0;
+  --color-success-line: #b9e2cb;
+  --color-warning: #8f5506;
+  --color-warning-soft: #fff5e3;
+  --color-warning-line: #f0d3a0;
+  --color-info: #1760a9;
+  --color-info-soft: #eef4fb;
+  --color-info-line: #c3d8ee;
+  --color-violet: #7f48a8;
+  --color-violet-soft: #f5effb;
+
+  /* ---------- 3. AREA TOKENS ---------- */
+  /* site: public website (header, hero, home, units, news, gallery, contact, shop storefront) */
+  --color-site-canvas: var(--color-canvas);
+  --color-site-surface: var(--color-surface);
+  --color-site-surface-muted: var(--color-surface-muted);
+  --color-site-surface-tint: var(--color-surface-tint);
+  --color-site-surface-warm: var(--color-surface-warm);
+  --color-site-inverse: var(--color-inverse);
+  --color-site-inverse-deep: var(--color-inverse-deep);
+  --color-site-ink: var(--color-ink);
+  --color-site-ink-strong: var(--color-ink-strong);
+  --color-site-ink-muted: var(--color-ink-muted);
+  --color-site-ink-link: var(--color-ink-link);
+  --color-site-line: var(--color-line);
+  --color-site-line-subtle: var(--color-line-subtle);
+  --color-site-line-strong: var(--color-line-strong);
+  --color-site-line-accent: var(--color-line-accent);
+  --color-site-brand: var(--color-brand);
+  --color-site-brand-strong: var(--color-brand-strong);
+  --color-site-brand-soft: var(--color-brand-soft);
+  --color-site-action: var(--color-action);
+  --color-site-action-hover: var(--color-action-hover);
+  --color-site-on-action: var(--color-on-action);
+  --color-site-accent: var(--color-accent);
+  --color-site-accent-hover: var(--color-accent-hover);
+  --color-site-accent-light: var(--color-accent-light);
+  --color-site-accent-strong: var(--color-accent-strong);
+  --color-site-accent-soft: var(--color-accent-soft);
+  --color-site-accent-soft-strong: var(--color-accent-soft-strong);
+  --color-site-accent-on-dark: var(--color-accent-on-dark);
+  --color-site-focus: var(--color-focus);
+  /* panel: dashboards: admin, unit-manager, parents, media, shop admin */
+  --color-panel-canvas: var(--color-canvas);
+  --color-panel-surface: var(--color-surface);
+  --color-panel-surface-muted: var(--color-surface-muted);
+  --color-panel-surface-tint: var(--color-surface-tint);
+  --color-panel-surface-warm: var(--color-surface-warm);
+  --color-panel-inverse: var(--color-inverse);
+  --color-panel-inverse-deep: var(--color-inverse-deep);
+  --color-panel-ink: var(--color-ink);
+  --color-panel-ink-strong: var(--color-ink-strong);
+  --color-panel-ink-muted: var(--color-ink-muted);
+  --color-panel-ink-link: var(--color-ink-link);
+  --color-panel-line: var(--color-line);
+  --color-panel-line-subtle: var(--color-line-subtle);
+  --color-panel-line-strong: var(--color-line-strong);
+  --color-panel-line-accent: var(--color-line-accent);
+  --color-panel-brand: var(--color-brand);
+  --color-panel-brand-strong: var(--color-brand-strong);
+  --color-panel-brand-soft: var(--color-brand-soft);
+  --color-panel-action: var(--color-action);
+  --color-panel-action-hover: var(--color-action-hover);
+  --color-panel-on-action: var(--color-on-action);
+  --color-panel-accent: var(--color-accent);
+  --color-panel-accent-hover: var(--color-accent-hover);
+  --color-panel-accent-light: var(--color-accent-light);
+  --color-panel-accent-strong: var(--color-accent-strong);
+  --color-panel-accent-soft: var(--color-accent-soft);
+  --color-panel-accent-soft-strong: var(--color-accent-soft-strong);
+  --color-panel-accent-on-dark: var(--color-accent-on-dark);
+  --color-panel-focus: var(--color-focus);
+  /* editor: rich-text editor studio and CMS block tools */
+  --color-editor-canvas: var(--color-canvas);
+  --color-editor-surface: var(--color-surface);
+  --color-editor-surface-muted: var(--color-surface-muted);
+  --color-editor-surface-tint: var(--color-surface-tint);
+  --color-editor-surface-warm: var(--color-surface-warm);
+  --color-editor-inverse: var(--color-inverse);
+  --color-editor-inverse-deep: var(--color-inverse-deep);
+  --color-editor-ink: var(--color-ink);
+  --color-editor-ink-strong: var(--color-ink-strong);
+  --color-editor-ink-muted: var(--color-ink-muted);
+  --color-editor-ink-link: var(--color-ink-link);
+  --color-editor-line: var(--color-line);
+  --color-editor-line-subtle: var(--color-line-subtle);
+  --color-editor-line-strong: var(--color-line-strong);
+  --color-editor-line-accent: var(--color-line-accent);
+  --color-editor-brand: var(--color-brand);
+  --color-editor-brand-strong: var(--color-brand-strong);
+  --color-editor-brand-soft: var(--color-brand-soft);
+  --color-editor-action: var(--color-action);
+  --color-editor-action-hover: var(--color-action-hover);
+  --color-editor-on-action: var(--color-on-action);
+  --color-editor-accent: var(--color-accent);
+  --color-editor-accent-hover: var(--color-accent-hover);
+  --color-editor-accent-light: var(--color-accent-light);
+  --color-editor-accent-strong: var(--color-accent-strong);
+  --color-editor-accent-soft: var(--color-accent-soft);
+  --color-editor-accent-soft-strong: var(--color-accent-soft-strong);
+  --color-editor-accent-on-dark: var(--color-accent-on-dark);
+  --color-editor-focus: var(--color-focus);
+
+  /* ---------- 4. SHAPE, ELEVATION, SPACE, MOTION ----------
+     New semantic names on purpose: Tailwind's own rounded-lg/xl/2xl/shadow-md
+     keep their meaning everywhere they are already used. */
+  --radius-control: 0.75rem;   /* inputs, buttons, chips */
+  --radius-panel: 1rem;        /* dashboard cards, popovers */
+  --radius-card: 1.5rem;       /* public cards */
+  --radius-hero: 2rem;         /* hero / large media frames */
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 12px 30px color-mix(in srgb, var(--color-navy-900) 9%, transparent);
+  --shadow-raised: 0 18px 40px color-mix(in srgb, var(--color-navy-900) 13%, transparent);
+  --shadow-overlay: 0 28px 70px color-mix(in srgb, var(--color-navy-950) 28%, transparent);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-focus) 35%, transparent);
+
+  --spacing-gutter: 1.25rem;   /* page side padding on mobile */
+  --spacing-stack: 1.5rem;     /* vertical rhythm between blocks */
+  --spacing-section: 4rem;     /* section padding (compact) */
+  --spacing-section-lg: 6rem;  /* section padding (editorial) */
+
+  --container-site: 80rem;     /* public max width */
+  --container-content: 64rem;
+  --container-prose: 44rem;    /* readable article measure */
+  --container-panel: 90rem;    /* dashboards */
+
+  /* ---------- TYPOGRAPHY (Persian) ----------
+     Measured on the live site: 59% of text was weight 900, 77% was 10-14px.
+     Estedad is a variable font (wght 100-900), so every step renders exactly.
+     Weights are one step lighter than Tailwind's defaults; sizes are larger
+     because Persian has a smaller x-height than Latin.
+     The dashboard and editor wrappers restore the previous (denser) sizes,
+     see the scoped blocks at the top of panel.css and editor.css. */
+  --font-weight-semibold: 600;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 800;
+  --text-xs: 0.8125rem;   /* 13px (was 12) */
+  --text-sm: 0.9375rem;   /* 15px (was 14) */
+  --text-base: 1.0625rem; /* 17px (was 16) */
+
+  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 280ms;      /* matches DESIGN.md base transition */
+  --duration-slow: 500ms;
+
+  --z-dropdown: 40;
+  --z-sticky: 50;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+}

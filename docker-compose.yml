@@ -1,0 +1,102 @@
+name: besat_site
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: besat_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: besat_site
+      POSTGRES_USER: besat_user
+      POSTGRES_PASSWORD: besat_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U besat_user -d besat_site"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: besat_backend
+    restart: unless-stopped
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      DATABASE_URL: postgres://besat_user:besat_password@db:5432/besat_site
+      SECRET_KEY: ${SECRET_KEY:-local-development-secret-key-change-me}
+      DEBUG: ${DEBUG:-1}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,192.168.10.65,192.168.10.31,backend,besat-r.com}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://192.168.10.65:3000,http://192.168.10.31:3000,https://besat-r.com}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://192.168.10.65:3000,http://192.168.10.31:3000,https://besat-r.com}
+      # The Next.js BFF proxy (frontend/src/app/api/backend/[...path]/route.ts)
+      # overwrites X-Forwarded-Host/-Proto for absolute media URLs, but it is
+      # not an IP-trusting gateway. Keep forwarded client-IP trust disabled in
+      # this direct developer topology; enable it only with a real gateway
+      # that strips/overwrites the headers before Django sees them.
+      TRUST_PROXY_HEADERS: "false"
+      BESAT_ANON_THROTTLE_SECRET: ${BESAT_ANON_THROTTLE_SECRET:-local-anonymous-throttle-secret}
+      SEED_PUBLIC_DATA: "1"
+      CMS_ADMIN_USERNAME: ${CMS_ADMIN_USERNAME:-Esp32_8266}
+      CMS_ADMIN_PASSWORD: ${CMS_ADMIN_PASSWORD:-Esp32#8266@22101362}
+      CMS_ADMIN_EMAIL: ${CMS_ADMIN_EMAIL:-}
+      CMS_ADMIN_FULL_NAME: ${CMS_ADMIN_FULL_NAME:-مدیر سامانه}
+      # Used only by `manage.py seed_dev_accounts` (run manually, never
+      # auto-invoked by the entrypoint) -- development-only role accounts.
+      DEV_ADMIN_PASSWORD: ${DEV_ADMIN_PASSWORD:-DevAdmin!2026}
+      DEV_MEDIA_PASSWORD: ${DEV_MEDIA_PASSWORD:-DevMedia!2026}
+      DEV_UNIT_MANAGER_PASSWORD: ${DEV_UNIT_MANAGER_PASSWORD:-DevUnitManager!2026}
+      DEV_PARENT_PASSWORD: ${DEV_PARENT_PASSWORD:-DevParent!2026}
+    ports:
+      - "${BESAT_BACKEND_HOST_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=5)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+      args:
+        NEXT_PUBLIC_SITE_URL: https://besat-r.com
+        BESAT_BACKEND_API_URL: http://backend:8000/api
+        NEXT_PUBLIC_API_BASE_URL: /api/backend
+    container_name: besat_frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_BASE_URL: /api/backend
+      NEXT_SERVER_API_BASE_URL: http://backend:8000/api
+      BESAT_BACKEND_API_URL: http://backend:8000/api
+      BESAT_ANON_THROTTLE_SECRET: ${BESAT_ANON_THROTTLE_SECRET:-local-anonymous-throttle-secret}
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+      - frontend_next:/app/.next
+    depends_on:
+      backend:
+        condition: service_healthy
+    command: ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  postgres_data:
+  frontend_node_modules:
+  frontend_next:

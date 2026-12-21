@@ -1,0 +1,693 @@
+/* ==========================================================================
+   panel.css  -  Dashboard styles (admin, unit-manager, parents, media, shop admin). Tokens: --color-panel-* and legacy --panel-* aliases.
+   Split from globals.css (phase 2). Rule text is unchanged; only the file differs.
+   Cascade order was verified: see PHASE2_REPORT.md.
+   ========================================================================== */
+
+/* Typography scope: the public site uses the larger Persian scale from tokens.css;
+   this area keeps the previous denser Tailwind sizes. */
+.besat-dashboard {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+}
+
+/* ---- from globals.css L748-845: dashboard base UI, dashboard images, panel scroll ---- */
+/* BESAT_DASHBOARD_UI_START */
+.dashboard-quick-link {
+  background: var(--color-panel-surface) !important;
+  color: var(--color-panel-ink-strong) !important;
+  box-shadow: 0 16px 30px rgba(2, 12, 27, 0.12);
+}
+
+.dashboard-quick-link,
+.dashboard-quick-link span,
+.dashboard-quick-link svg {
+  color: var(--color-panel-ink-strong) !important;
+}
+
+.dashboard-quick-link:hover {
+  background: var(--color-panel-surface-tint) !important;
+  color: var(--color-panel-ink-link) !important;
+  transform: translateY(-2px);
+}
+
+.dashboard-quick-link:hover span,
+.dashboard-quick-link:hover svg {
+  color: var(--color-panel-ink-link) !important;
+}
+
+.dashboard-sidebar-text,
+.dashboard-sidebar-text span,
+.dashboard-sidebar-text svg {
+  color: var(--color-panel-on-action) !important;
+}
+/* BESAT_DASHBOARD_UI_END */
+
+/* BESAT_DASHBOARD_IMAGE_UI_START */
+.besat-panel-sidebar-link,
+.besat-panel-sidebar-link span,
+.besat-panel-sidebar-link svg {
+  color: var(--color-panel-on-action) !important;
+}
+
+.besat-panel-sidebar-link-active,
+.besat-panel-sidebar-link-active span,
+.besat-panel-sidebar-link-active svg {
+  color: var(--color-panel-on-action) !important;
+}
+
+.besat-panel-white-link {
+  background: var(--color-panel-surface) !important;
+  color: var(--color-panel-ink-strong) !important;
+}
+
+.besat-panel-white-link,
+.besat-panel-white-link span,
+.besat-panel-white-link svg {
+  color: var(--color-panel-ink-strong) !important;
+}
+
+.besat-panel-white-link:hover {
+  background: var(--color-panel-surface-tint) !important;
+  color: var(--color-panel-ink-link) !important;
+}
+
+.besat-panel-white-link:hover span,
+.besat-panel-white-link:hover svg {
+  color: var(--color-panel-ink-link) !important;
+}
+
+.besat-panel-soft-link,
+.besat-panel-soft-link span,
+.besat-panel-soft-link svg {
+  color: var(--color-panel-ink-strong) !important;
+}
+
+.besat-panel-soft-link:hover,
+.besat-panel-soft-link:hover span,
+.besat-panel-soft-link:hover svg {
+  color: var(--color-panel-ink-link) !important;
+}
+/* BESAT_DASHBOARD_IMAGE_UI_END */
+
+/* BESAT_PANEL_SCROLL_START */
+.besat-panel-menu-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.besat-panel-menu-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+
+.besat-panel-menu-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+}
+
+.besat-panel-menu-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.36);
+}
+/* BESAT_PANEL_SCROLL_END */
+
+
+/* ---- from globals.css L961-1512: unified dashboard ---- */
+/* BESAT_UNIFIED_DASHBOARD_START */
+.besat-dashboard {
+  --panel-navy: var(--color-panel-action);
+  --panel-navy-deep: var(--color-panel-inverse);
+  --panel-amber: var(--color-panel-accent);
+  --panel-amber-dark: var(--color-panel-accent-strong);
+  --panel-border: var(--color-panel-line);
+  --panel-surface: var(--color-panel-surface);
+  --panel-muted: var(--color-panel-ink-muted);
+  font-family: var(--font-main), Estedad, Vazirmatn, Tahoma, Arial, sans-serif;
+}
+
+.besat-dashboard-sidebar {
+  background:
+    radial-gradient(circle at 50% -8%, rgba(35, 98, 148, 0.4), transparent 28%),
+    linear-gradient(180deg, var(--panel-navy) 0%, var(--panel-navy-deep) 100%);
+}
+
+/* Floating desktop dashboard rail: the page scrolls independently while
+   the sidebar stays within the viewport. The menu owns its own scroll area. */
+@media (min-width: 1024px) {
+  .besat-dashboard-sidebar {
+    height: 100%;
+    min-height: 0;
+    border-radius: 1.5rem;
+    box-shadow: 0 18px 48px rgba(8, 24, 45, 0.2);
+  }
+
+  .besat-panel-menu-scroll {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .besat-dashboard > div {
+    transition: grid-template-columns 220ms ease;
+  }
+}
+
+.dashboard-sidebar-link {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.8rem;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.55;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.dashboard-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--color-panel-on-action);
+}
+
+.dashboard-sidebar-link.is-active {
+  background: linear-gradient(135deg, var(--color-gold-500) 0%, var(--panel-amber) 100%);
+  color: var(--color-panel-on-action);
+  box-shadow: 0 8px 20px rgba(41, 24, 4, 0.2);
+}
+
+.dashboard-sidebar-link:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+/* Bottom utility area ("بازگشت به سایت" / "خروج از حساب"): these are
+   important navigation/session actions, not regular nav items, so they get
+   a real, stable surface (fill + border) instead of relying on transparent
+   text over the navy gradient -- the previous zero-background state read as
+   disabled/low-contrast even though no backdrop-filter was involved. */
+.besat-dashboard-sidebar-footer .dashboard-sidebar-link {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--color-panel-on-action);
+}
+
+.besat-dashboard-sidebar-footer .dashboard-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--color-panel-on-action);
+}
+
+/* Restrained danger treatment for logout: distinct from the neutral
+   "بازگشت به سایت" surface, but not a large red block. */
+.dashboard-sidebar-link.dashboard-sidebar-link--danger {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #fecaca;
+}
+
+.dashboard-sidebar-link.dashboard-sidebar-link--danger:hover {
+  background: rgba(248, 113, 113, 0.2);
+  border-color: rgba(248, 113, 113, 0.42);
+  color: #fee2e2;
+}
+
+.dashboard-sidebar-link.dashboard-sidebar-link--danger:focus-visible {
+  outline-color: rgba(254, 202, 202, 0.9);
+}
+
+  @media (min-width: 1024px) and (max-height: 900px) {
+  .besat-dashboard-brand {
+    margin-top: 0.65rem;
+    margin-bottom: 0.35rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .besat-dashboard-brand > :first-child {
+    width: 3.75rem !important;
+    height: 3.75rem !important;
+  }
+
+  .besat-dashboard-brand > span:last-child {
+    margin-top: 0.25rem;
+    font-size: 0.78rem;
+  }
+
+  .besat-panel-menu-scroll > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.125rem;
+  }
+
+  .besat-panel-menu-scroll .dashboard-menu-item.has-divider {
+    padding-top: 0.35rem;
+  }
+
+  .besat-panel-menu-scroll .dashboard-sidebar-link {
+    min-height: 2.25rem;
+    gap: 0.65rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.76rem;
+  }
+
+  .besat-panel-menu-scroll .dashboard-sidebar-link svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .besat-dashboard-sidebar-footer {
+    padding: 0.35rem 0.75rem;
+  }
+
+  .besat-dashboard-sidebar-footer .dashboard-sidebar-link {
+    min-height: 2.2rem;
+    padding-block: 0.3rem;
+  }
+}
+
+.panel-card {
+  border: 1px solid var(--panel-border);
+  border-radius: 0.8rem;
+  background: var(--panel-surface);
+  padding: 1.25rem;
+  text-align: right;
+  box-shadow: 0 1px 3px rgba(15, 37, 58, 0.035);
+}
+
+.panel-split-layout {
+  direction: ltr;
+}
+
+.panel-split-layout > * {
+  direction: rtl;
+}
+
+.panel-top-select {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.65rem;
+  background: var(--color-panel-surface);
+  padding: 0.5rem 0.85rem;
+  color: var(--color-panel-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 1px 2px rgba(15, 37, 58, 0.03);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.panel-top-select:hover,
+.panel-top-select:focus-visible {
+  border-color: var(--color-panel-focus);
+  box-shadow: 0 0 0 3px rgba(217, 138, 18, 0.1);
+  outline: none;
+}
+
+.panel-icon-button {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  color: var(--color-panel-ink);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.panel-icon-button:hover,
+.panel-icon-button:focus-visible {
+  background: var(--color-panel-accent-soft);
+  color: var(--color-panel-accent-strong);
+  outline: 2px solid transparent;
+}
+
+.panel-primary-button,
+.panel-secondary-button,
+.panel-outline-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.55rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 900;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.panel-primary-button {
+  border: 1px solid var(--panel-amber);
+  background: linear-gradient(135deg, var(--color-gold-500), var(--panel-amber));
+  color: var(--color-panel-on-action);
+  box-shadow: 0 6px 14px rgba(185, 108, 7, 0.18);
+}
+
+.panel-primary-button:hover {
+  border-color: var(--panel-amber-dark);
+  background: var(--panel-amber-dark);
+  color: var(--color-panel-on-action);
+}
+
+.panel-secondary-button {
+  border: 1px solid var(--color-panel-line);
+  background: var(--color-panel-surface);
+  color: var(--color-panel-ink);
+}
+
+.panel-secondary-button:hover {
+  border-color: #9db2c7;
+  background: var(--color-panel-canvas);
+}
+
+.panel-outline-button {
+  border: 1px solid var(--color-panel-line-accent);
+  background: var(--color-panel-surface);
+  color: var(--color-panel-accent-strong);
+}
+
+.panel-outline-button:hover {
+  border-color: var(--panel-amber);
+  background: var(--color-panel-accent-soft);
+}
+
+.panel-text-link {
+  border: 1px solid var(--color-panel-line);
+  border-radius: 0.45rem;
+  padding: 0.38rem 0.72rem;
+  color: var(--color-panel-ink-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.panel-text-link:hover {
+  border-color: var(--color-panel-line-accent);
+  color: var(--color-panel-accent-strong);
+}
+
+.panel-quick-action {
+  display: flex;
+  min-height: 6.6rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.7rem;
+  background: var(--color-panel-surface);
+  padding: 0.8rem;
+  color: var(--color-panel-ink);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.panel-quick-action:hover {
+  border-color: var(--color-panel-line-accent);
+  background: var(--color-panel-accent-soft);
+  transform: translateY(-2px);
+}
+
+/* FE-DASH-RTL-TABLE-MOBILE-AFFORDANCE-001: a `panel-table` wider than its
+   `overflow-x-auto` wrapper is scrollable, but nothing signals that -- on a
+   narrow RTL viewport the status/action columns start outside the visible
+   area with no visual cue that more content is one drag away. This edge-fade
+   is direction-agnostic (background-position 0%/100% is always keyed to the
+   wrapper's own physical left/right edge, never to `direction`), so it
+   correctly fades out whichever physical edge still has hidden content and
+   disappears entirely once that edge is scrolled into view; when the table
+   already fits, both edges start already "scrolled in" and no fade ever
+   paints. The `local`-attached layers are opaque covers that scroll with the
+   table content and occlude the `scroll`-attached shadow layers once that
+   edge is no longer clipped. */
+.panel-table-scroll {
+  overflow-x: auto;
+  contain: paint;
+  background-color: var(--panel-surface);
+  background-image:
+    linear-gradient(to right, var(--panel-surface) 30%, rgba(255, 255, 255, 0)),
+    linear-gradient(to left, var(--panel-surface) 30%, rgba(255, 255, 255, 0)),
+    linear-gradient(to right, rgba(15, 37, 58, 0.18), rgba(15, 37, 58, 0) 30%),
+    linear-gradient(to left, rgba(15, 37, 58, 0.18), rgba(15, 37, 58, 0) 30%);
+  background-position: 0 0, 100% 0, 0 0, 100% 0;
+  background-repeat: no-repeat;
+  background-size: 24px 100%, 24px 100%, 10px 100%, 10px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+.panel-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: right;
+  color: var(--color-panel-ink-muted);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.panel-table thead {
+  background: var(--color-panel-canvas);
+  color: var(--color-panel-ink-muted);
+}
+
+.panel-table th {
+  border-block: 1px solid var(--color-panel-line);
+  padding: 0.85rem 0.75rem;
+  white-space: nowrap;
+  font-weight: 900;
+}
+
+.panel-table td {
+  border-bottom: 1px solid var(--color-panel-line-subtle);
+  padding: 0.75rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.panel-table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.panel-table tbody tr:hover,
+.panel-table tbody tr.is-selected {
+  background: var(--color-panel-accent-soft);
+}
+
+/* FE-DASH-RTL-SHOP-PRODUCT-ACTION-001: the edge-cue fade from
+   panel-table-scroll (FE-DASH-RTL-TABLE-MOBILE-AFFORDANCE-001) signals that
+   a table is scrollable, but on a table wide enough that its action column
+   sits ~250-300px past the visible RTL wrapper edge, that's still a "read
+   only" list on first glance -- the fade alone doesn't make the controls
+   reachable, only discoverable. `left: 0` (not the logical
+   `inset-inline-start`, which would resolve to the wrong physical edge
+   under `direction: rtl`) pins this column to the wrapper's real left edge
+   -- where the action column already renders in RTL, since it's the last
+   DOM column -- so it's visible immediately, with no scroll gesture
+   required at all. An explicit opaque background is required so the
+   columns scrolling underneath don't show through the sticky cell; the
+   left-edge box-shadow (not a border, so it doesn't add a second baseline
+   next to the real cell borders) gives it a visible separation from the
+   content scrolling past it. */
+.panel-table-action-sticky {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--panel-surface);
+  box-shadow: -1px 0 0 0 var(--color-panel-line);
+}
+
+.panel-table thead .panel-table-action-sticky {
+  background: var(--color-panel-canvas);
+}
+
+.panel-table tbody tr:hover .panel-table-action-sticky,
+.panel-table tbody tr.is-selected .panel-table-action-sticky {
+  background: var(--color-panel-accent-soft);
+}
+
+.panel-status {
+  display: inline-flex;
+  min-height: 1.7rem;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--color-panel-surface-muted);
+  padding: 0.25rem 0.65rem;
+  color: var(--color-panel-ink-muted);
+  font-size: 0.66rem;
+  font-weight: 900;
+}
+
+.panel-status.is-success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.panel-status.is-warning {
+  background: var(--color-panel-accent-soft);
+  color: var(--color-panel-accent-strong);
+}
+
+.panel-status.is-danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.panel-status.is-info {
+  background: var(--color-panel-surface-tint);
+  color: var(--color-info);
+}
+
+.panel-input,
+.panel-select,
+.panel-textarea {
+  width: 100%;
+  border: 1px solid var(--color-panel-line);
+  border-radius: 0.55rem;
+  background: var(--color-panel-surface);
+  color: var(--color-panel-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.panel-input,
+.panel-select {
+  min-height: 2.65rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.panel-textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+  padding: 0.75rem 0.8rem;
+  line-height: 1.9;
+}
+
+.panel-input:focus,
+.panel-select:focus,
+.panel-textarea:focus {
+  border-color: var(--color-panel-focus);
+  box-shadow: 0 0 0 3px rgba(217, 138, 18, 0.1);
+}
+
+.panel-search {
+  position: relative;
+}
+
+.panel-search > svg {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  width: 1.05rem;
+  height: 1.05rem;
+  transform: translateY(-50%);
+  color: #8a96a3;
+  pointer-events: none;
+}
+
+.panel-search .panel-input {
+  padding-right: 2.55rem;
+}
+
+.panel-field-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--color-panel-ink);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.panel-empty-state {
+  display: flex;
+  flex-direction: column;
+  min-height: 12rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-panel-line);
+  border-radius: 0.7rem;
+  background: var(--color-panel-canvas);
+  color: var(--color-panel-ink-muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* FE-PANEL-ADMIN-OVERVIEW-EMPTY-DENSITY-001: a dashboard-feed-specific
+   compact variant of .panel-empty-state -- see PanelEmpty's `compact` prop
+   in panel-request-state.tsx for why this exists as a separate class
+   rather than changing .panel-empty-state itself. */
+.panel-empty-state-compact {
+  display: flex;
+  flex-direction: column;
+  min-height: 6rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-panel-line);
+  border-radius: 0.7rem;
+  background: var(--color-panel-canvas);
+  color: var(--color-panel-ink-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 1rem;
+}
+
+.panel-divider-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-panel-ink);
+  font-size: 0.83rem;
+  font-weight: 900;
+}
+
+.panel-divider-title::after {
+  height: 1px;
+  flex: 1;
+  background: var(--color-panel-surface-muted);
+  content: "";
+}
+
+.besat-dashboard :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-panel-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .panel-card {
+    padding: 1rem;
+  }
+
+  .panel-table th,
+  .panel-table td {
+    padding: 0.7rem 0.6rem;
+  }
+
+  .panel-input,
+  .panel-select,
+  .panel-textarea {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .besat-dashboard *,
+  .besat-dashboard *::before,
+  .besat-dashboard *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* BESAT_UNIFIED_DASHBOARD_END */
+

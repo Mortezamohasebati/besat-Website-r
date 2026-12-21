@@ -1,0 +1,196 @@
+/* ==========================================================================
+   base.css  -  Global element-level rules. Imported first, before any component styles.
+   Split from globals.css (phase 2). Rule text is unchanged; only the file differs.
+   Cascade order was verified: see PHASE2_REPORT.md.
+   ========================================================================== */
+
+/* ---- from globals.css L3-98: fonts, :root, html/body, element reset ---- */
+
+@font-face {
+  font-family: "IRANSansX";
+  src: url("/fonts/IRANSansXV.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Digikala";
+  src: url("/fonts/DigikalaVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Estedad";
+  src: url("/fonts/Estedad.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Legacy aliases. The theme now lives in src/styles/tokens.css; these only
+     keep older consumers (body background/colour) working. --color-accent,
+     --color-accent-soft and --color-surface are defined by the tokens file. */
+  --color-primary: var(--color-ink-strong);
+  --color-primary-soft: var(--color-surface-tint);
+  --color-bg: var(--color-canvas);
+  --color-border: var(--color-line);
+  --color-text: var(--color-ink);
+  --color-muted: var(--color-ink-muted);
+  --font-main: "Estedad", "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+  /* A closed (translate-x-full) fixed-position drawer is only moved
+     visually -- its untransformed box still contributes to the
+     scrollable area of the document root, since position:fixed elements
+     are sized/positioned relative to the viewport/initial containing
+     block, not to <body>. body's own overflow-x:hidden below only
+     contains body's normal-flow content, not a fixed descendant escaping
+     it entirely, which is why documentElement.scrollWidth could still
+     exceed the viewport even with a closed, inert, aria-hidden drawer
+     (see FE-DASH-MOBILE-CLOSED-OVERFLOW-001). Mirroring the same
+     overflow-x:hidden onto html closes that gap without touching any
+     drawer's own animation/inert/focus logic. */
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  direction: rtl;
+  text-align: right;
+  background: var(--color-bg);
+  color: #111111;
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 500;
+  font-synthesis: none;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+/* Storefront money stays on the supplied IRANSansX face for clean Persian
+   digits, while the rest of the site uses its original Estedad typography. */
+.besat-shop-price,
+.besat-shop-price * {
+  font-family: "IRANSansX", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.besat-shop-price:not(.line-through) {
+  color: #000 !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1.35 !important;
+}
+
+.besat-shop-price-current {
+  color: #000 !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1.35 !important;
+}
+
+@media (min-width: 640px) {
+  .besat-shop-price-current {
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Public pages share one main landmark. Keep the bypass control out of the
+   visual flow until keyboard focus reaches it, while preserving a clear,
+   high-contrast target for keyboard and switch users. */
+.besat-skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  right: 0.75rem;
+  transform: translateY(-180%);
+  border-radius: 0.75rem;
+  background: var(--color-site-surface);
+  color: var(--color-site-ink-strong);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 900;
+  box-shadow: 0 12px 30px rgba(6, 36, 82, 0.2);
+  transition: transform 180ms ease;
+}
+
+.besat-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--color-site-focus);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+}
+
+:where(a, button, input, select, textarea, summary) {
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* ---- from globals.css L518-553: element base rules (@layer base for links, form controls, ::selection) ---- */
+/* Wrapped in Tailwind's base layer (not left unlayered) so that any
+   text-color/text-decoration utility class continues to win, matching how
+   Tailwind's own Preflight reset is layered. An unlayered version of this
+   rule silently overrides every text-color utility applied to an <a>,
+   regardless of specificity, because unlayered CSS always beats layered CSS
+   in the Cascade Layers spec. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  direction: rtl;
+  text-align: right;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-site-accent-light);
+  color: var(--color-site-ink-strong);
+}
+
+/* Keep unavailable destinations visible while making their status obvious. */
+.besat-unavailable-nav a:is([href="/about"], [href^="/about/"], [href="/news"], [href^="/news/"], [href="/gallery"], [href^="/gallery/"], [href="/virtual-tour"], [href^="/virtual-tour/"], [href="/shop/checkout"], [href^="/shop/checkout/"], [href^="/shop/payment/"], [href*="tab=news"], [href*="tab=gallery"]) {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  cursor: not-allowed;
+}

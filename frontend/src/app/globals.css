@@ -1,0 +1,10 @@
+﻿@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/motion.css";
+@import "../styles/site.css";
+@import "../styles/panel.css";
+@import "../styles/editor.css";
+
+/* Global stylesheet entry. Tokens first, then each area in its own file under
+   src/styles/. Do not add rules here: put them in the file of the area that owns them. */
